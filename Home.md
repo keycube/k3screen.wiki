@@ -59,3 +59,5 @@ We can now plug it in to a computer using the micro usb to usb cable :
 
 ## Software used
 To implement code, we used the langage Micropython that will allow everyone, including beginners in coding, to add code to the project and to understand how the code works. We used the IDE Mu Editor which is free and easy to use. 
+
+The code.py file contains a code example allowing to display a background on the screen with a text, changing colors every few seconds. We use various librairies that can be found on the [circuit python website](https://circuitpython.org/board/raspberry_pi_pico2_w/), specific for this Pico 2 W.
