@@ -68,7 +68,7 @@ We can now plug it in to a computer using the micro usb to usb cable :
 ## Software used
 To implement code, we used the langage Micropython that will allow everyone, including beginners in coding, to add code to the project and to understand how the code works. We used the IDE Mu Editor which is free and easy to use. 
 
-The code.py file contains a code example allowing to display a background on the screen with a text, changing colors every few seconds. We use various librairies that can be found on the [circuitpython library bundle](https://circuitpython.org/libraries), and the uf2 file to implement circuitpython can also be found on the [circuit python website](https://circuitpython.org/board/raspberry_pi_pico2_w/), specific for this Pico 2 W. 
+The code.py file contains a code example allowing to display a background on the screen with a text, changing colors every few seconds. We use various librairies that can be found on the [circuitpython library bundle](https://circuitpython.org/libraries), and the .uf2 file to implement circuitpython can also be found on the [circuit python website](https://circuitpython.org/board/raspberry_pi_pico2_w/), specific for this Pico 2 W. 
 
 Here is the final version of the example code, when pressing a button, a new background color is added to the list and displayed with the others. Green for button 1 and purple for button 2.
 ```
