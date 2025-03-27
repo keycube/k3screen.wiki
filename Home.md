@@ -29,13 +29,21 @@ First, we have to make sure that the Pico 2 W is well plugged in to the Breadboa
 ![IMG20250326184729](https://github.com/user-attachments/assets/2f0713c6-cede-4bc8-92d6-f98416962a71)
 
 Then, to connect the wires, from the screen to the Pico : 
+
 VIN to VBUS
-GND to GND 
+
+GND to GND
+ 
 SCK to GP18
+
 MOSI to GP19
+
 CS to GP27 
+
 RST to GP20
+
 D/C to GP21
+
 BL to GP22
 
 We are also gonna use two buttons on the Breadboard, connecting them to the pins GP14 and GP15.
