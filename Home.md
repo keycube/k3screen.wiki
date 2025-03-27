@@ -160,4 +160,4 @@ while True:
 
 ## Next step : Doom
 
-The next step is to implement the Doom.wad game into the Pico 2 W, and it also could be to create a few games with our two buttons, despite the fact that some limitations can make it hard to creat even simple games.
+The next step is to implement the [Doom.wad game into the Pico 2 W](https://github.com/kilograham/rp2040-doom), and it also could be to create a few games with our two buttons, despite the fact that some limitations can make it hard to creat even simple games.
