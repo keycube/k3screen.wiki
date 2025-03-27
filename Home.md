@@ -155,3 +155,8 @@ while True:
         text_area.color = 0xFFFFFF   # Texte jaune
         
         time.sleep(3)  # Débounce```
+
+
+## Next step : Doom
+
+The next step is to implement the Doom.wad game into the Pico 2 W, and it also could be to create a few games with our two buttons, despite the fact that some limitations can make it hard to creat even simple games.
