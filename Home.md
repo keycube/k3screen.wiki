@@ -154,7 +154,8 @@ while True:
         inner_palette[0] = 0xd700e8  # Violet
         text_area.color = 0xFFFFFF   # Texte jaune
         
-        time.sleep(3)  # Débounce```
+        time.sleep(3)  # Débounce
+```
 
 
 ## Next step : Doom
