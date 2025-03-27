@@ -63,7 +63,7 @@ To implement code, we used the langage Micropython that will allow everyone, inc
 The code.py file contains a code example allowing to display a background on the screen with a text, changing colors every few seconds. We use various librairies that can be found on the [circuit python website](https://circuitpython.org/board/raspberry_pi_pico2_w/), specific for this Pico 2 W.
 
 Here is the final version of the example code, when pressing a button, a new background color is added to the list and displayed with the others. Green for button 1 and purple for button 2.
-`
+```
 import board
 import busio
 import displayio
@@ -154,4 +154,4 @@ while True:
         inner_palette[0] = 0xd700e8  # Violet
         text_area.color = 0xFFFFFF   # Texte jaune
         
-        time.sleep(3)  # Débounce`
+        time.sleep(3)  # Débounce```
