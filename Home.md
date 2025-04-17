@@ -165,6 +165,8 @@ while True:
         time.sleep(3)  # Débounce
 ```
 
+## Resources
+* TODO: add links to everything related to this project
 
 ## Next step : Doom
 
