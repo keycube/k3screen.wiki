@@ -5,10 +5,12 @@
 * microSD breakout
 * breadboard
 # hardware setup
+To connect your raspberry you can use any pin wich work but in the code there is already a setup that you can follow.
 
 # software used
 * CircuitPython 9.2.3
 * mu editor 1.2.0
+
 ## libraries
 * adafruit_display_text
 * adafruit_display_shapes
