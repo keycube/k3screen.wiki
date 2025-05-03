@@ -61,8 +61,66 @@ cs = digitalio.DigitalInOut(board.GP13)
 cs.direction = digitalio.Direction.OUTPUT
 display = adafruit_sharpmemorydisplay.SharpMemoryDisplay(spi, cs, width=400, height=240, baudrate=2000000)
 ```
-this version was working but we couldn't use the library "adafruit_display_text". You will understand that this library is really usefull and that's why we change that.
-
+this version was working but we couldn't use the library "adafruit_display_text". You will understand that this library is really usefull and that's why we change that. Then launch the file that you want to use there is already few example of file that you could use. launche it by using the main function of your other file like that:
+```python
+home.run_welcomeScreen(display)
+```
+We always give the display in parameters because it is initialize in the file code. If you want you can initialize it in the file constant and the don't use the display in parameters but just in constant.
+Then the most important function is the welcome screen in the file **home**. This file let the user choose his name and then choose what he want to do with the keycube.
+```python
+def run_welcomeScreen(display):
+    image = displayio.OnDiskBitmap("dog.bmp")
+    tile_grid = displayio.TileGrid(image, pixel_shader=getattr(image, 'pixel_shader', displayio.ColorConverter()))
+    groupIMG = displayio.Group()  # create to group for the display
+    groupTXT = displayio.Group()
+    display.root_group = groupIMG
+    groupIMG.append(tile_grid)
+    text_name = label.Label(FONT, text="Veuillez entrer votre nom:", color=0xFFFFFF, x=125, y=50)
+    groupTXT.append(text_name)
+    display.refresh()
+    loadNames(display, groupTXT)
+    display.root_group = groupTXT
+    name = writeName(display, groupTXT)
+    #erase all the screen
+    while len(groupTXT) > 0:
+        groupTXT.pop()
+    text_welcome = label.Label(FONT, text=f"Bienvenue: {name}", color=0xFFFFFF, x=125, y=75)
+    groupTXT.append(text_welcome)
+    display.refresh()
+    time.sleep(2)
+    main_screen.run_mainScreen(display)
+    #login.save_user(name)
+```
+The more important function are : 
+* `displayio.Group()`  it create a group wich is something that you can display.
+* `display.root_group` the root group is the group that will be display on the screen.
+* `groupIMG.append(tile_grid)` it add something in the group.
+* `display.refresh()` it refresh the screen.
+* `groupTXT.pop()`it erase an the last element.
+* `label.Label(FONT, text="Veuillez entrer votre nom:", color=0xFFFFFF, x=125, y=50)` is used to write a text.
+In this file we create two groups: one for the image and one for the text. It begins by displaying the image in the `groupIMG`. Then we start to create the welcome screen in the `groupTXT`. This screen takes some time to load because we read names from a `.txt` file. To get the names, we use the function `loadNames()`.
+```python
+#display precedents name
+def loadNames(display,group):
+    noms_precedents = login.load_users()
+    y_position = 100
+    if noms_precedents:
+        text_lastNames = label.Label(FONT, text="Noms precedents:", color=0xFFFFFF, x=125, y=y_position)
+        group.append(text_lastNames)
+        y_position += 20
+        for nom in noms_precedents[-3:]:  # display the three last names
+            text_name = label.Label(FONT, text=nom, color=0xFFFFFF, x=140, y=y_position)
+            group.append(text_name)
+            y_position += 15
+```
+To begin it called the function `load_users()` in the file **login**.
+```python
+def load_users():
+    with open("users.txt", "r") as file:
+        return [line.strip() for line in file.readlines()]
+    return []
+```
+this function run through a document and for each line it had a string in a list. So we have the list of all the name register in this doc. then we just loop through the last three elements to write them. This function take some time and that's why we need an image to wait that all the names are load.
 # ressources
 * [libraries](https://circuitpython.org/libraries) 
 * [circuitpython for pico 2](https://circuitpython.org/board/raspberry_pi_pico2_w/)
@@ -71,5 +129,7 @@ this version was working but we couldn't use the library "adafruit_display_text"
 * [doc pico](https://www.raspberrypi.com/products/raspberry-pi-pico/)
 * [buy the microSD breakout](https://www.adafruit.com/product/4682)
 # next step
-login by using card sd
-improve the menu
+
+* login by using card sd
+* improve the menu
+* a way to change parameter like luminosity, contrast, key bindings
