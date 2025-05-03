@@ -120,7 +120,42 @@ def load_users():
         return [line.strip() for line in file.readlines()]
     return []
 ```
-this function run through a document and for each line it had a string in a list. So we have the list of all the name register in this doc. then we just loop through the last three elements to write them. This function take some time and that's why we need an image to wait that all the names are load.
+this function run through a document and for each line it had a string in a list. So we have the list of all the name register in this doc. then we just loop through the last three elements to write them. This function take some time and that's why we need an image to wait that all the names are load. Now we have some last name, and a text to ask his name to the user. In the futur we can had a possibility to choose one of the last name. But for the moment the user can write his name. For that we use the function `writeName()`
+```python
+def writeName(display, group):
+    input_text = ""
+    max_length = 10  # max character allow
+    while True:
+        # input
+        try:
+            input_char = sys.stdin.read(1)
+
+            if input_char in ['\r', '\n']:  # enter to stop
+                break
+            elif input_char == '\b':  #  backspace
+                if len(input_text) > 0:
+                    group.pop()
+                input_text = input_text[:-1]
+            elif input_char == '\x03':  # Ctrl+C to stop
+                break
+            elif len(input_text) >= max_length: # verify the limit
+                break
+            else:
+                #add a character
+                input_text+= input_char
+                #display the text
+                print(f"Texte entré : {input_text}")
+                text_entree = label.Label(FONT, text=input_text, color=0xFFFFFF, x=160, y=80)
+                group.append(text_entree)
+            display.refresh()
+
+            time.sleep(0.1)
+
+        except KeyboardInterrupt:
+            break
+    return input_text
+```
+This function use the inputs on the keybord to write them on the screen. It is a loop that is break if you press enter, or CTRL+C or you reach the limit character number wich is 10 for the moment.  `sys.stdin.read(1)` this line read the entry on the keyboard. then we verify if it is a special character like enter, CTRL+C or backspace. If it is backspace we erase the last character, else we just had the character. At the end this loop return the name.
 # ressources
 * [libraries](https://circuitpython.org/libraries) 
 * [circuitpython for pico 2](https://circuitpython.org/board/raspberry_pi_pico2_w/)
