@@ -5,8 +5,8 @@
 * microSD breakout
 * breadboard
 # hardware setup
-To connect your Raspberry, you can use any working pin, but the code already includes a setup that you can follow.
-The default setup is: GP10 for the clock, GP11 for MOSI (DI), and GP13 for CS. (You can modify these in the "code" file.)
+To connect your Raspberry, you can use any working pin, but the code already includes a setup that you can follow.  
+The default setup is: GP10 for the clock, GP11 for MOSI (DI), and GP13 for CS. (You can modify these in the "code" file.)  
 For the SD card: GP02 for the clock, GP03 for MOSI (DI), GP04 for MISO (DO), and GP05 for CS.
 # software used
 * CircuitPython 9.2.3
