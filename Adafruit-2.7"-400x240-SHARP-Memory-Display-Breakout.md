@@ -155,7 +155,76 @@ def writeName(display, group):
             break
     return input_text
 ```
-This function use the inputs on the keybord to write them on the screen. It is a loop that is break if you press enter, or CTRL+C or you reach the limit character number wich is 10 for the moment.  `sys.stdin.read(1)` this line read the entry on the keyboard. then we verify if it is a special character like enter, CTRL+C or backspace. If it is backspace we erase the last character, else we just had the character. At the end this loop return the name.
+This function use the inputs on the keybord to write them on the screen. It is a loop that is break if you press enter, or CTRL+C or you reach the limit character number wich is 10 for the moment.  `sys.stdin.read(1)` this line read the entry on the keyboard. then we verify if it is a special character like enter, CTRL+C or backspace. If it is backspace we erase the last character, else we just had the character. At the end this loop return the name. after this we go to the file **main_screen**.  
+Now we are on the main screen of the keycube. Here we can choose what we want to do. In the futur we could add some parameters and a better way to display the choices. To create a good menu I decide to draw some square and we choose one to launch another file. 
+```python
+def create_cube(x, y, text, border):
+    cube = displayio.Group()
+    rect = Rect(x=x, y=y, width=50, height=50, outline=0xFFFFFF, stroke=border)
+    text_label = label.Label(terminalio.FONT, text=text, color=0xFFFFFF, x=x+10, y=y+20)
+    cube.append(rect)
+    cube.append(text_label)
+    return cube
+```
+This function is used to draw the cubes. You can choose the place where it is draw, the text in the cube and the border thickness. It return the cube. 
+```python
+def run_mainScreen(display):
+    # Initialisation de l'affichage
+    group = displayio.Group()
+    # Création des cubes
+    cubes = [
+        create_cube(30, 60, "testImg", 1),
+        create_cube(110, 60, "TestFont", 1),
+        create_cube(190, 60, "cube3", 1)
+    ]
+
+    for cube in cubes:
+        group.append(cube)
+
+    display.root_group = group
+    file_to_launch = choose_cube(display, group,cubes)
+    if file_to_launch % len(cubes) == 0:
+        ExImg.run_imgTest(display)
+    if file_to_launch % len(cubes) == 1:
+        ExFont.testFont(display)
+```
+We create the cube in a list and then we had them in the root_group. Then we call the function `choose_cube(display, group,cubes)`.
+```python
+def choose_cube(display, group,cubes):
+    selected_index = 0
+    cubes[selected_index][0].fill = 0xFFFFFF  # Le premier cube a un contour épais
+    while True:
+        # input
+        try:
+            input_char = sys.stdin.read(1)
+
+            if input_char in ['\r', '\n']:  # enter to stop
+                break
+            elif input_char == '\x03':  # Ctrl+C to stop
+                break
+            if input_char == '\x1b':  # Début d'une séquence d'échappement (flèche)
+                next_chars = sys.stdin.read(2)  # Lire les 2 caractères suivants
+                if next_chars == '[C':
+                    print("droite")
+                    cubes[selected_index][0].fill = 0x000000  # Le premier cube a un contour épais
+                    selected_index = (selected_index + 1) % len(cubes)
+                    cubes[selected_index][0].fill = 0xFFFFFF  # Le premier cube a un contour épais
+
+                elif next_chars == '[D':
+                    print("gauche")
+                    cubes[selected_index][0].fill = 0x000000  # Le premier cube a un contour épais
+                    selected_index = (selected_index - 1) % len(cubes)
+                    cubes[selected_index][0].fill = 0xFFFFFF  # Le premier cube a un contour épais
+            display.refresh()
+
+            time.sleep(0.1)
+
+        except KeyboardInterrupt:
+            break
+    return selected_index
+```
+The aim of this function is to choose a cube. To that we read the inputs and we verify if it is the left arrow or right arrow. To know wich cube is selected we change the border thickness. Each cube have an index so When you press enter it stop the loop and it return the index. then it launch a file depends on the index. 
+
 # ressources
 * [libraries](https://circuitpython.org/libraries) 
 * [circuitpython for pico 2](https://circuitpython.org/board/raspberry_pi_pico2_w/)
