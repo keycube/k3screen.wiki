@@ -224,7 +224,7 @@ def choose_cube(display, group,cubes):
     return selected_index
 ```
 The aim of this function is to choose a cube. To that we read the inputs and we verify if it is the left arrow or right arrow. To know wich cube is selected we change the border thickness. Each cube have an index so When you press enter it stop the loop and it return the index. then it launch a file depends on the index. 
-
+The files that you can launch are the exemples. They are a simple way to show you some important things like change fonts or display an image.
 # ressources
 * [libraries](https://circuitpython.org/libraries) 
 * [circuitpython for pico 2](https://circuitpython.org/board/raspberry_pi_pico2_w/)
