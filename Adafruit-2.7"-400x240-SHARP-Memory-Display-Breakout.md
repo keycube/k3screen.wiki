@@ -5,9 +5,9 @@
 * microSD breakout
 * breadboard
 # hardware setup
-To connect your raspberry you can use any pin wich work but in the code there is already a setup that you can follow.
-The original setup is : GP10 for the clock, GP11 for the mosi (DI), GP13 for the cs. (you can modify them in the file "code").
-And for the sd card : GP02 for the clock, GP03 for the mosi (DI), GP04 for the miso (DO), GP05 for the cs. 
+To connect your Raspberry, you can use any working pin, but the code already includes a setup that you can follow.
+The default setup is: GP10 for the clock, GP11 for MOSI (DI), and GP13 for CS. (You can modify these in the "code" file.)
+For the SD card: GP02 for the clock, GP03 for MOSI (DI), GP04 for MISO (DO), and GP05 for CS.
 # software used
 * CircuitPython 9.2.3
 * mu editor 1.2.0
@@ -21,16 +21,15 @@ And for the sd card : GP02 for the clock, GP03 for the mosi (DI), GP04 for the m
 * adafruit_sharpmemorydisplay
 * adafruit_st7789
 # the code structure
-* The file **CODE** is launch in first. in this file you can find the setup of the screen. The font and a line to launch another function in another file.
-* The file **HOME** is used to connect in the keycube. It start by display some basic text like "enter your name" and it allow the user to type his name. 
-* You can also display some previous names wich were already register in a text file called users. Then when the user press enter it display another text with his name.
-* The file **LOGIN** is used to register or recover the name of the user. 
-* The file **CONSTANTS** take all the constants that will be used in the project.
-* The file **EXIMG** show you how to easily display an image on screen. 
-* The file **EXFONT** show you how to easily change the font.
+* The **CODE ** file is launched first. In this file, you can find the screen setup, the font configuration, and a line that launches another function from a different file.
+* The **HOME ** file is used to connect to the Keycube. It starts by displaying some basic text like "Enter your name" and allows the user to type their name.
+* It can also display previously registered names stored in a text file called users. When the user presses Enter, it displays another message with their name.
+* The **LOGIN ** file is used to register a new user or retrieve an existing user's name.
+* The **CONSTANTS ** file contains all the constants used throughout the project.
+* The **EXIMG ** file shows you how to easily display an image on the screen.
+* The **EXFONT ** file shows you how to easily change the font.
 # How the code works
-First of all notice that in the code there is a lot of comments that you can use to understand how it works. But in this section I will explain deeper some point of the code. Let's begin by the file **constants**. There is three constants two to know the size of the screen and one to change the font. You can use the max size to dispay the element without problem if the size of the screen change. Then the file **code**. There is a lot of import because you need to import all the file that you will use. Then We initialize both devices. 
-
+First of all, note that the code contains many comments that can help you understand how it works. However, in this section, I will explain some parts of the code in more detail. Let’s begin with the constants file. There are three constants: two to define the screen size and one to set the font. You can use the maximum size constants to display elements properly, even if the screen size changes. Next, the code file. There are many import statements because you need to import all the files you plan to use. After that, both devices are initialized.
 ```python
 #sd
 spi = busio.SPI(clock=board.GP2, MOSI=board.GP3, MISO=board.GP4)
@@ -44,7 +43,20 @@ bus = busio.SPI(clock=board.GP10, MOSI=board.GP11)
 framebuffer = sharpdisplay.SharpMemoryFramebuffer(bus, board.GP13, 400, 240)
 display = framebufferio.FramebufferDisplay(framebuffer, auto_refresh = True)
 ```
-For the moment the sd card don't work so I will explain how the initialisation of the screen works. The line "displayio.release_displays()" is used to release the pin that could be used in another utilisation of the pico. It is important because if you don't do that the pico could refuse to initialize because he already use the pin in his memory. Then we create a SPI called bus that is use to carry the information. We create a framebuffer that take the bus, the pin cs and the size of the screen this will be used to stock in RAM what you want display. To finish we create display wich represent what will be display on the screen. This is the second version of initialisation because at the begining we used another way to do it : 
+# How the Code Works
+
+First of all, note that the code contains many comments that can help you understand how it works. However, in this section, I will explain some parts of the code in more detail.
+
+Let’s begin with the **constants** file. There are three constants: two to define the screen size and one to set the font. You can use the maximum size constants to display elements properly, even if the screen size changes.
+
+Next, the **code** file. There are many import statements because you need to import all the files you plan to use. After that, both devices are initialized.
+
+---
+For now, the SD card doesn't work, so I will explain how the screen initialization works.
+The line `displayio.release_displays()` is used to release any pins that might have been used in a previous operation on the Pico. This is important because if you don’t do this, the Pico might refuse to initialize the display, as it may think the pins are still in use.
+Next, we create an SPI bus called `bus`, which is used to carry the data. Then we create a framebuffer that takes the `bus`, the CS pin, and the screen size. This framebuffer is used to store in RAM what you want to display.
+Finally, we create a `display` object, which represents what will actually be shown on the screen.
+This is the second version of the initialization process — originally, we used a different method.
 ```python
 import board
 import busio
@@ -61,12 +73,16 @@ cs = digitalio.DigitalInOut(board.GP13)
 cs.direction = digitalio.Direction.OUTPUT
 display = adafruit_sharpmemorydisplay.SharpMemoryDisplay(spi, cs, width=400, height=240, baudrate=2000000)
 ```
-this version was working but we couldn't use the library "adafruit_display_text". You will understand that this library is really usefull and that's why we change that. Then launch the file that you want to use there is already few example of file that you could use. launche it by using the main function of your other file like that:
+This version was working, but we couldn't use some libraries.  
+As you can understand, these libraries are very useful, which is why we decided to change the initialization method.
+Then, launch the file that you want to use — there are already a few example files you can try.  
+You can launch it by calling the `main` function of your chosen file, like this:
 ```python
 home.run_welcomeScreen(display)
 ```
-We always give the display in parameters because it is initialize in the file code. If you want you can initialize it in the file constant and the don't use the display in parameters but just in constant.
-Then the most important function is the welcome screen in the file **home**. This file let the user choose his name and then choose what he want to do with the keycube.
+We always pass the display as a parameter because it is initialized in the **code** file.  
+If you prefer, you can initialize it in the **constants** file and then avoid passing the display as a parameter, using it directly from the constant.
+The most important function is the welcome screen in the **home** file. This file allows the user to choose their name and then decide what they want to do with the Keycube.
 ```python
 def run_welcomeScreen(display):
     image = displayio.OnDiskBitmap("dog.bmp")
@@ -91,14 +107,15 @@ def run_welcomeScreen(display):
     main_screen.run_mainScreen(display)
     #login.save_user(name)
 ```
-The more important function are : 
-* `displayio.Group()`  it create a group wich is something that you can display.
-* `display.root_group` the root group is the group that will be display on the screen.
-* `groupIMG.append(tile_grid)` it add something in the group.
-* `display.refresh()` it refresh the screen.
-* `groupTXT.pop()`it erase an the last element.
-* `label.Label(FONT, text="Veuillez entrer votre nom:", color=0xFFFFFF, x=125, y=50)` is used to write a text.
-In this file we create two groups: one for the image and one for the text. It begins by displaying the image in the `groupIMG`. Then we start to create the welcome screen in the `groupTXT`. This screen takes some time to load because we read names from a `.txt` file. To get the names, we use the function `loadNames()`.
+The most important functions are:
+* `displayio.Group()`: It creates a group, which is something that you can display.
+* `display.root_group`: The root group is the group that will be displayed on the screen.
+* `groupIMG.append(tile_grid)`: It adds something to the group.
+* `display.refresh()`: It refreshes the screen.
+* `groupTXT.pop()`: It removes the last element.
+* `label.Label(FONT, text="Veuillez entrer votre nom:", color=0xFFFFFF, x=125, y=50)`: It is used to display text.  
+In this file, we create two groups: one for the image and one for the text. It begins by displaying the image in the `groupIMG`. Then, we start to create the welcome screen in the `groupTXT`. This screen takes some time to load because we read names from a `.txt` file. To get the names, we use the function `loadNames()`.
+
 ```python
 #display precedents name
 def loadNames(display,group):
@@ -113,14 +130,17 @@ def loadNames(display,group):
             group.append(text_name)
             y_position += 15
 ```
-To begin it called the function `load_users()` in the file **login**.
+To begin, it calls the function `load_users()` in the **login** file.
 ```python
 def load_users():
     with open("users.txt", "r") as file:
         return [line.strip() for line in file.readlines()]
     return []
 ```
-this function run through a document and for each line it had a string in a list. So we have the list of all the name register in this doc. then we just loop through the last three elements to write them. This function take some time and that's why we need an image to wait that all the names are load. Now we have some last name, and a text to ask his name to the user. In the futur we can had a possibility to choose one of the last name. But for the moment the user can write his name. For that we use the function `writeName()`
+This function goes through a document, and for each line, it adds a string to a list. So, we have a list of all the names registered in this document. Then, we loop through the last three elements to display them. 
+This function takes some time, and that's why we need an image to wait while all the names are loading. Once the names are loaded, we display some of the last names, along with a prompt asking the user for their name. 
+In the future, we can add an option to choose one of the last names. But for now, the user can write their name. To do this, we use the function `writeName()`.
+
 ```python
 def writeName(display, group):
     input_text = ""
@@ -155,8 +175,11 @@ def writeName(display, group):
             break
     return input_text
 ```
-This function use the inputs on the keybord to write them on the screen. It is a loop that is break if you press enter, or CTRL+C or you reach the limit character number wich is 10 for the moment.  `sys.stdin.read(1)` this line read the entry on the keyboard. then we verify if it is a special character like enter, CTRL+C or backspace. If it is backspace we erase the last character, else we just had the character. At the end this loop return the name. after this we go to the file **main_screen**.  
-Now we are on the main screen of the keycube. Here we can choose what we want to do. In the futur we could add some parameters and a better way to display the choices. To create a good menu I decide to draw some square and we choose one to launch another file. 
+This function uses keyboard inputs to write them on the screen. It runs in a loop, which is broken if you press Enter, CTRL+C, or if you reach the character limit (currently set to 10).
+The line `sys.stdin.read(1)` reads a single input from the keyboard. Then, we check if it is a special character, like Enter, CTRL+C, or Backspace. If it's Backspace, we erase the last character; otherwise, we simply add the character. 
+At the end of the loop, the function returns the name. After this, we move on to the **main_screen** file.
+Now, we are on the main screen of the Keycube. Here, we can choose what we want to do. In the future, we could add some parameters and a better way to display the choices. To create a good menu, I decided to draw some squares, and we choose one to launch another file.
+
 ```python
 def create_cube(x, y, text, border):
     cube = displayio.Group()
@@ -166,7 +189,8 @@ def create_cube(x, y, text, border):
     cube.append(text_label)
     return cube
 ```
-This function is used to draw the cubes. You can choose the place where it is draw, the text in the cube and the border thickness. It return the cube. 
+This function is used to draw the cubes. You can choose the position where it is drawn, the text inside the cube, and the border thickness. It returns the cube.
+
 ```python
 def run_mainScreen(display):
     # Initialisation de l'affichage
@@ -188,7 +212,8 @@ def run_mainScreen(display):
     if file_to_launch % len(cubes) == 1:
         ExFont.testFont(display)
 ```
-We create the cube in a list and then we had them in the root_group. Then we call the function `choose_cube(display, group,cubes)`.
+We create the cubes in a list and then add them to the `root_group`. After that, we call the function `choose_cube(display, group, cubes)`.
+
 ```python
 def choose_cube(display, group,cubes):
     selected_index = 0
@@ -223,8 +248,9 @@ def choose_cube(display, group,cubes):
             break
     return selected_index
 ```
-The aim of this function is to choose a cube. To that we read the inputs and we verify if it is the left arrow or right arrow. To know wich cube is selected we change the border thickness. Each cube have an index so When you press enter it stop the loop and it return the index. then it launch a file depends on the index. 
-The files that you can launch are the exemples. They are a simple way to show you some important things like change fonts or display an image.
+The aim of this function is to choose a cube. To do this, we read the inputs and check if the left or right arrow keys are pressed. To indicate which cube is selected, we change the border thickness. 
+Each cube has an index, so when you press Enter, the loop stops and it returns the index. Then, it launches a file based on the selected index.
+The files that can be launched are the examples. They are simple ways to show you some important features, such as changing fonts or displaying an image.
 # ressources
 * [libraries](https://circuitpython.org/libraries) 
 * [circuitpython for pico 2](https://circuitpython.org/board/raspberry_pi_pico2_w/)
@@ -234,7 +260,6 @@ The files that you can launch are the exemples. They are a simple way to show yo
 * [buy the microSD breakout](https://www.adafruit.com/product/4682)
 * [Tutorial on adafruit](https://learn.adafruit.com/adafruit-sharp-memory-display-breakout/circuitpython-displayio-usage)
 # next step
-
 * login by using card sd
 * improve the menu
 * a way to change parameter like luminosity, contrast, key bindings
