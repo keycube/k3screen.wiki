@@ -232,6 +232,7 @@ The files that you can launch are the exemples. They are a simple way to show yo
 * [buy the screen](https://www.adafruit.com/product/4694)
 * [doc pico](https://www.raspberrypi.com/products/raspberry-pi-pico/)
 * [buy the microSD breakout](https://www.adafruit.com/product/4682)
+* [Tutorial on adafruit](https://learn.adafruit.com/adafruit-sharp-memory-display-breakout/circuitpython-displayio-usage)
 # next step
 
 * login by using card sd
