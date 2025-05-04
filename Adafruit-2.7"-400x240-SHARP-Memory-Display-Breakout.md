@@ -21,13 +21,13 @@ For the SD card: GP02 for the clock, GP03 for MOSI (DI), GP04 for MISO (DO), and
 * adafruit_sharpmemorydisplay
 * adafruit_st7789
 # the code structure
-* The **CODE ** file is launched first. In this file, you can find the screen setup, the font configuration, and a line that launches another function from a different file.
-* The **HOME ** file is used to connect to the Keycube. It starts by displaying some basic text like "Enter your name" and allows the user to type their name.
+* The **CODE** file is launched first. In this file, you can find the screen setup, the font configuration, and a line that launches another function from a different file.
+* The **HOME** file is used to connect to the Keycube. It starts by displaying some basic text like "Enter your name" and allows the user to type their name.
 * It can also display previously registered names stored in a text file called users. When the user presses Enter, it displays another message with their name.
-* The **LOGIN ** file is used to register a new user or retrieve an existing user's name.
-* The **CONSTANTS ** file contains all the constants used throughout the project.
-* The **EXIMG ** file shows you how to easily display an image on the screen.
-* The **EXFONT ** file shows you how to easily change the font.
+* The **LOGIN** file is used to register a new user or retrieve an existing user's name.
+* The **CONSTANTS** file contains all the constants used throughout the project.
+* The **EXIMG** file shows you how to easily display an image on the screen.
+* The **EXFONT** file shows you how to easily change the font.
 # How the code works
 First of all, note that the code contains many comments that can help you understand how it works. However, in this section, I will explain some parts of the code in more detail. Let’s begin with the constants file. There are three constants: two to define the screen size and one to set the font. You can use the maximum size constants to display elements properly, even if the screen size changes. Next, the code file. There are many import statements because you need to import all the files you plan to use. After that, both devices are initialized.
 ```python
@@ -43,15 +43,6 @@ bus = busio.SPI(clock=board.GP10, MOSI=board.GP11)
 framebuffer = sharpdisplay.SharpMemoryFramebuffer(bus, board.GP13, 400, 240)
 display = framebufferio.FramebufferDisplay(framebuffer, auto_refresh = True)
 ```
-# How the Code Works
-
-First of all, note that the code contains many comments that can help you understand how it works. However, in this section, I will explain some parts of the code in more detail.
-
-Let’s begin with the **constants** file. There are three constants: two to define the screen size and one to set the font. You can use the maximum size constants to display elements properly, even if the screen size changes.
-
-Next, the **code** file. There are many import statements because you need to import all the files you plan to use. After that, both devices are initialized.
-
----
 For now, the SD card doesn't work, so I will explain how the screen initialization works.
 The line `displayio.release_displays()` is used to release any pins that might have been used in a previous operation on the Pico. This is important because if you don’t do this, the Pico might refuse to initialize the display, as it may think the pins are still in use.
 Next, we create an SPI bus called `bus`, which is used to carry the data. Then we create a framebuffer that takes the `bus`, the CS pin, and the screen size. This framebuffer is used to store in RAM what you want to display.
